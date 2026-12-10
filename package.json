@@ -1,0 +1,16 @@
+{
+  "name": "pronote-smart-notes-api",
+  "version": "1.0.0",
+  "description": "A beginner-friendly REST API for managing notes using Node.js, Express, and JSON file storage.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["nodejs", "express", "rest-api", "crud", "notes"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

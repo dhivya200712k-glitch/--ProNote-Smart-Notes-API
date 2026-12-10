@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "d45e02d0-1e44-4ad4-9f53-6a6b2a42e100",
+    "name": "ProNote – Smart Notes API",
+    "description": "CRUD and validation tests for the ProNote Node.js + Express API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "noteId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Create Note",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Note created (201)', function () { pm.response.to.have.status(201); });", "const body = pm.response.json();", "if (body.data && body.data.id) pm.collectionVariables.set('noteId', body.data.id);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Java Assignment\",\n  \"description\": \"Complete the inheritance exercises.\",\n  \"category\": \"College\",\n  \"status\": \"active\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/notes"
+      }
+    },
+    {
+      "name": "Get All Notes",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/notes" }
+    },
+    {
+      "name": "Get Note by ID",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/notes/{{noteId}}" }
+    },
+    {
+      "name": "Update Note",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Java Assignment - Updated\",\n  \"description\": \"Finish and revise all inheritance exercises.\",\n  \"category\": \"College\",\n  \"status\": \"archived\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/notes/{{noteId}}"
+      }
+    },
+    {
+      "name": "Delete Note",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/notes/{{noteId}}" }
+    },
+    {
+      "name": "Create Note - Invalid Body",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"description\": \"\",\n  \"category\": \"\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/notes"
+      }
+    },
+    {
+      "name": "Get Missing Note",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/notes/this-id-does-not-exist" }
+    }
+  ]
+}
